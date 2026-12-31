@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Vinay Kumar
+Copyright (c) 2026 Vinay Kumar, Rahul Upadhyay and Shruti Krishna Bhat
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,9 +22,11 @@ SOFTWARE.
 
 ---
 
-The derived data files in analysis_out/ (including word_by_kanda_matrix.csv)
-are released under the Creative Commons Attribution 4.0 International licence
-(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). They are derived
-from the GRETIL electronic text of the Valmiki Ramayana (input by Muneo
-Tokunaga, revised by John D. Smith); users should additionally respect the
-terms of that source.
+The data files in data/ (Ramayan_copy.xlsx) and analysis_out/ (including
+word_by_kanda_matrix.csv) are released under the Creative Commons Attribution
+4.0 International licence (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/). They are derived from the
+electronic text of the Critical Edition of the Ramayana, input by Muneo
+Tokunaga and converted and revised by John D. Smith
+(https://bombay.indology.info/ramayana/welcome.html); users should additionally
+respect the terms of that source.

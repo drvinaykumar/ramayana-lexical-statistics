@@ -1,55 +1,94 @@
-# Lexical Statistics of the Vālmīki Rāmāyaṇa
+# What Word Frequencies Reveal: lexical statistics of the Vālmīki Rāmāyaṇa
 
-[![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 
-Data and code supplement for:
+Data and code for
 
-> Kumar, V. (2026). *Text Analysis of the Vālmīki Rāmāyaṇa with Computational
-> Linguistic Techniques.* [journal details to be added on publication]
+> Vinay Kumar, Rahul Upadhyay and Shruti Krishna Bhat. *What Word Frequencies
+> Reveal: Analysis of the Vālmīki Rāmāyaṇa with Computational Linguistic
+> Techniques.* International Sanskrit Computational Linguistics Symposium
+> (ISCLS). [Proceedings details to be added on publication.]
 
-The repository contains a cleaned word-by-kāṇḍa frequency matrix of the
-Vālmīki Rāmāyaṇa (**213,789 tokens; 61,664 distinct surface word forms**) and a
-single reproducible Python pipeline that computes every statistic, table, and
-figure reported in the paper: lexical diversity measures (TTR, Guiraud, Herdan,
-Maas, Yule's K), information-theoretic measures (Shannon entropy, Simpson
-concentration, Gini), Zipf's and Heaps' law fits, and inter-kāṇḍa similarity
-(cosine on raw and TF–IDF-weighted vectors, Jaccard, Spearman, χ² homogeneity).
+The repository holds the word frequencies of the Vālmīki Rāmāyaṇa
+(**213,789 tokens; 61,664 distinct surface word forms** in seven kāṇḍas) and two
+Python scripts. `ramayana_analysis.py` regenerates every number, table and
+figure in the paper, starting from the raw frequency workbook or from the
+cleaned word-by-kāṇḍa matrix; `tokenize_etext.py` repeats the paper's
+comparison with the e-text itself.
 
-## Repository structure
+## Reproduce the paper
 
-```
-.
-├── ramayana_analysis.py          # full pipeline: raw workbook → all outputs
-├── requirements.txt
-├── analysis_out/                 # pre-computed outputs (as used in the paper)
-│   ├── word_by_kanda_matrix.csv  # ★ the reconstructed corpus (61,664 forms × 7 kāṇḍas)
-│   ├── stats_per_kanda.csv       # paper Tables 1 & 5
-│   ├── top_words.csv             # Table 2
-│   ├── spectrum.csv              # Table 3
-│   ├── heaps.csv                 # Table 4
-│   ├── cosine_raw.csv            # Table 6
-│   ├── cosine_tfidf.csv          # Table 7
-│   ├── jaccard.csv               # Table 8
-│   ├── delta_mfw300.csv          # Table 9  (Burrows's Delta, 300 MFW)
-│   ├── jsd.csv                   # Section 5.4 (Jensen–Shannon divergence)
-│   ├── exclusive_pairs.csv       # Table 10 (size-adjusted exclusive vocabulary)
-│   ├── keyness_frame_vs_core.csv # Table 11 (G² keyness, frame vs core)
-│   ├── bootstrap_support.txt     # Section 5.4 (cluster support, 200 resamples)
-│   ├── spearman.csv              # Section 5.1
-│   ├── chi_square.txt            # Section 5.1
-│   └── fig_*.png                 # Figures 1–5 (incl. bootstrap dendrogram)
-├── CITATION.cff
-├── LICENSE
-└── README.md
+```bash
+git clone https://github.com/drvinaykumar/ramayana-lexical-statistics
+cd ramayana-lexical-statistics
+pip install -r requirements.txt
+python ramayana_analysis.py
 ```
 
-## The dataset
+The script reads `data/Ramayan_copy.xlsx`, rebuilds the word-by-kāṇḍa matrix,
+and writes every output into `analysis_out/` in about a minute. Then open
+**`analysis_out/paper_numbers.md`**: it lists every number quoted in the
+paper's text, section by section, as the run computed it.
 
-`analysis_out/word_by_kanda_matrix.csv` is the corpus described in Section 2 of
-the paper. Rows are surface word forms in **Harvard–Kyoto transliteration**
-(unlemmatized, sandhi-bound); columns are the seven kāṇḍas:
+To start from the cleaned matrix instead of the workbook:
+
+```bash
+python ramayana_analysis.py --matrix
+```
+
+This regenerates everything except the cleaning counts of Section 2, which need
+the workbook.
+
+## Where each result comes from
+
+Table, figure and section numbers refer to the corrected paper, which reports
+213,789 tokens.
+
+| In the paper | File in `analysis_out/` |
+|---|---|
+| Section 2: what the cleaning removed | `cleaning_report.txt` |
+| Table 1: tokens, types, hapax legomena, TTR | `stats_per_kanda.csv` |
+| Table 2: the 25 most frequent forms | `top_words.csv` |
+| Table 3: frequency spectrum | `spectrum.csv` |
+| Table 4: vocabulary growth (Heaps' law) | `heaps.csv` |
+| Table 5: size-corrected diversity and concentration | `stats_per_kanda.csv` |
+| Table 6: cosine similarity, relative frequencies | `cosine_raw.csv` |
+| Table 7: cosine similarity, TF–IDF | `cosine_tfidf.csv` |
+| Section 5.2: each book's highest-weighted forms | `tfidf_top_forms.csv` |
+| Table 8: Jaccard similarity | `jaccard.csv` |
+| Section 5.1: Spearman's ρ | `spearman.csv` |
+| Section 5.1: χ² test and Cramér's V | `chi_square.txt` |
+| Table 9: Burrows's Delta, 300 most frequent words | `delta_mfw300.csv` |
+| Table 10: Delta at 100 to 1,000 most frequent words | `delta_robustness.csv` |
+| Section 5.4: Jensen–Shannon divergence | `jsd.csv` |
+| Section 5.4 and Figure 5: bootstrap cluster support (seed 42) | `bootstrap_support.txt` |
+| Section 5.4: the same bootstrap with seeds 0, 1, 42 and 123 | `bootstrap_seeds.csv` |
+| Table 11: exclusively shared vocabulary | `exclusive_pairs.csv` |
+| Table 12: keyness, frame books against the core | `keyness_frame_vs_core.csv` |
+| Figures 1 to 5 | `fig_sizes.png`, `fig_zipf.png`, `fig_coverage.png`, `fig_cosine.png`, `fig_dendrogram.png` |
+| Every number quoted in the text | `paper_numbers.md` |
+
+## The data
+
+### `data/Ramayan_copy.xlsx`: the raw workbook
+
+The word-frequency workbook from which the corpus is built. Its sheet
+*With repetition* stacks seven per-kāṇḍa frequency lists, each sorted by
+frequency and each starting with *ca*. Within each list only that kāṇḍa's own
+column is genuine: the other six columns were filled by a case-insensitive
+lookup, which conflates Harvard–Kyoto forms that differ only in case (for
+example `tasya` and `tasyA`). The script therefore rebuilds the matrix from the
+seven diagonal blocks, treats case as significant, sums the few forms listed
+twice in one list, and removes verse-locator strings (such as `1076018c`),
+punctuation, e-text header words and an empty cell. `cleaning_report.txt`
+records what was removed. The second sheet, *With Out repetition*, is not used.
+
+### `analysis_out/word_by_kanda_matrix.csv`: the corpus
+
+Rows are surface word forms in **Harvard–Kyoto transliteration**, unlemmatized
+and in sandhi; columns are the seven kāṇḍas:
 
 | column | kāṇḍa | tokens |
 |---|---|---|
@@ -61,80 +100,84 @@ the paper. Rows are surface word forms in **Harvard–Kyoto transliteration**
 | `yuddh` | Yuddha | 49,427 |
 | `uttar` | Uttara | 31,100 |
 
-**Provenance and reconstruction.** Frequencies derive from the electronic
-text of the Baroda Critical Edition (input by Muneo Tokunaga, converted and
-revised by John D. Smith), distributed at
-<https://bombay.indology.info/ramayana/welcome.html>, tokenized on whitespace. The source spreadsheet stacks seven
-per-kāṇḍa frequency lists; within each list only that kāṇḍa's own column is
-genuine, because the other columns were filled by a case-insensitive lookup that
-conflates Harvard–Kyoto forms differing only in case (e.g. `tasya`/`tasyA`).
-`ramayana_analysis.py` therefore rebuilds the matrix from the diagonal blocks,
-treating case as significant, and removes verse-locator strings (e.g.
-`1076018c`), punctuation, and e-text header tokens. Counts are of surface word
-forms, **not lemmata** — see the paper's Section 7 before comparing values
-against lemmatized corpora.
+Read it with `keep_default_na=False` (pandas) so that forms such as `NA` stay
+words. Counts are of surface forms, **not lemmata**; see the paper's limitations
+section before comparing values with lemmatized corpora.
 
-**v2.0 note.** Version 1.x used a different cleaning step that read all seven
-columns as genuine and merged case-variant forms; it under-counted the corpus by
-about 6 %. All outputs in this release supersede v1.x.
+### Source
 
-## Tokenizing the e-text directly
+The frequencies derive from the electronic text of the Critical Edition of the
+Rāmāyaṇa, input by Muneo Tokunaga and converted and revised by John D. Smith,
+distributed at <https://bombay.indology.info/ramayana/welcome.html>, tokenized
+on whitespace.
 
-`tokenize_etext.py` builds the matrix straight from the seven distributed ASCII
-files (`Ram01.txt` … `Ram07.txt`) and reports how it differs from the
-spreadsheet-derived matrix:
+## An independent check from the e-text
+
+`tokenize_etext.py` tabulates the seven distributed ASCII files (`Ram01.txt` to
+`Ram07.txt`, downloaded from the address above) directly and reports how the
+result differs from the matrix. This is the comparison reported in Section 2
+of the paper:
 
 ```bash
 python tokenize_etext.py path/to/ascii_files analysis_out/word_by_kanda_matrix.csv
 ```
 
-## Reproducing the paper
+## Reproducibility notes
 
-```bash
-git clone https://github.com/USERNAME/ramayana-lexical-statistics
-cd ramayana-lexical-statistics
-pip install -r requirements.txt
+* The outputs committed here are the files used in the paper. With Python
+  3.13, pandas 3.0, NumPy 2.5, SciPy 1.18 and matplotlib 3.11, re-running the
+  script reproduced every CSV and text file byte for byte, except that a few
+  regression statistics in `stats_per_kanda.csv` differed in the 14th
+  significant digit. Regenerated figures show the same results but may differ
+  in fonts and file bytes. `requirements.txt` lists the minimum versions.
+* The bootstrap uses NumPy's default random generator with fixed seeds: 42 for
+  the support reported in the text and Figure 5, and 0, 1, 42 and 123 for the
+  repeat across seeds. With 200 resamples every percentage is a multiple of
+  0.5; the text rounds an exact half to the even neighbour (84.5% is printed as
+  84%), as Python does.
 
-# Place the raw workbook (not redistributed here) alongside the script, then:
-python ramayana_analysis.py Ramayan_copy.xlsx
-```
+## Key results
 
-All outputs are rewritten into `analysis_out/`. Without the raw workbook, the
-pre-computed outputs committed in `analysis_out/` are the exact files used in
-the paper; every downstream statistic can be recomputed from
-`word_by_kanda_matrix.csv` alone.
+* Corpus: 213,789 tokens; 61,664 distinct forms; 70.2% of forms occur once.
+* Zipf slope −0.88 (forms with f ≥ 5, R² = 0.997); Heaps' law V = 2.77·N^0.818
+  (R² = 0.9992).
+* The grammatical register is nearly uniform across the seven books (Cramér's
+  V = 0.10; cosine on relative frequencies 0.87 to 0.96), while the content
+  vocabulary divides the epic into narrative blocks, with Kiṣkindhā, Sundara and
+  Yuddha forming a cohesive cluster.
+* Bāla and Uttara, the books most often regarded as later additions, show a
+  consistent mutual affinity. Under Burrows's Delta, Uttara is Bāla's nearest
+  neighbour at every feature-set size from 100 to 1,000 most frequent words;
+  the pair clusters together in 84% of bootstrap resamples (84% to 90% across
+  four seeds); and the two books share the highest vocabulary overlap and the
+  strongest size-adjusted enrichment of exclusively shared vocabulary
+  (obs/exp = 1.47, p < 10⁻¹²), whose keyness profile is the language of sages,
+  hermitage and formal address. Uttara's content is also close to Yuddha's.
 
-## Key results at a glance
+## Versions
 
-* Corpus: 213,789 tokens; 61,664 types; 70.2 % hapax legomena.
-* Zipf slope −0.88 (f ≥ 5, R² = 0.997); Heaps' law V = 2.77·N^0.818 (R² = 0.999).
-* Grammatical register nearly uniform across all seven books (Cramér's V ≈ 0.10;
-  full-vector cosine 0.87–0.96).
-* Content vocabulary partitions the epic into narrative blocks; the disputed
-  frame books **Bāla and Uttara show their strongest content affinity with each
-  other**, and Kiṣkindhā–Sundara–Yuddha form a cohesive "vānara" cluster.
-* The frame-pair affinity holds across independent tests (Section 5.4 of the
-  paper): under **Burrows's Delta** Uttara is Bāla's nearest neighbour at every
-  feature-set size from 100 to 1,000 most frequent words; the pair clusters
-  together in **84–90 % of bootstrap resamples**; and it shows the highest
-  vocabulary overlap and the strongest size-adjusted enrichment of
-  **exclusively shared vocabulary** (obs/exp = 1.47, p < 10⁻¹²), whose
-  **G² keyness profile** is the language of sages, hermitage, and formal address.
+* **v2.1** (this release): the corrected corpus of 213,789 tokens. Adds the raw
+  workbook, Table 10, the bootstrap across four seeds, each book's
+  highest-weighted TF–IDF forms, the cleaning report and `paper_numbers.md`,
+  and lets the script start from either the workbook or the matrix.
+* **1.x**: superseded. An earlier cleaning step read all seven columns of the
+  workbook as genuine and merged forms differing only in case; it under-counted
+  the corpus by about 6%.
 
 ## Citing
 
-Please cite the paper (see `CITATION.cff`; GitHub's **Cite this repository**
-button generates BibTeX/APA). If you use the dataset independently of the
-paper, cite this repository by URL and release tag (v2.0) and acknowledge
-the GRETIL source text.
+Please cite the paper; `CITATION.cff` gives the details, and GitHub's
+**Cite this repository** button turns them into BibTeX or APA. To cite the data
+alone, cite this repository with the release tag (v2.1) and acknowledge the
+e-text by Tokunaga and Smith.
 
-## Licenses
+## Licences
 
-Code: [MIT](LICENSE). Derived data in `analysis_out/`: CC BY 4.0, with
-attribution additionally due to the GRETIL e-text (Tokunaga/Smith). The raw
-source workbook is not redistributed in this repository.
+Code: [MIT](LICENSE). Data in `data/` and `analysis_out/`: CC BY 4.0. The data
+derive from the Tokunaga–Smith e-text; please also respect the terms of that
+source.
 
 ## Contact
 
-Vinay Kumar — Thapar School of Liberal Arts & Sciences, Thapar Institute of
-Engineering & Technology, Patiala, India.
+Vinay Kumar (vinay.kumar@thapar.edu), Thapar School of Liberal Arts & Sciences,
+Thapar Institute of Engineering & Technology, Patiala, India.

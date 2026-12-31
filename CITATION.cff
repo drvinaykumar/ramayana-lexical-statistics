@@ -1,27 +1,43 @@
 cff-version: 1.2.0
-message: "If you use this dataset or code, please cite it as below."
-title: "Text Analysis of the Valmiki Ramayana with Computational Linguistic Techniques: Data and Code"
+message: "If you use this data or code, please cite the paper given under preferred-citation."
+title: "What Word Frequencies Reveal: Analysis of the Vālmīki Rāmāyaṇa with Computational Linguistic Techniques (data and code)"
 authors:
   - family-names: "Kumar"
     given-names: "Vinay"
+    email: "vinay.kumar@thapar.edu"
     affiliation: "Thapar School of Liberal Arts & Sciences, Thapar Institute of Engineering & Technology, Patiala, India"
-version: "2.1.0"
-date-released: "2026-07-19"
-license: MIT
-repository-code: "https://github.com/USERNAME/ramayana-lexical-statistics"
+  - family-names: "Upadhyay"
+    given-names: "Rahul"
+    affiliation: "Thapar School of Liberal Arts & Sciences, Thapar Institute of Engineering & Technology, Patiala, India"
+  - family-names: "Bhat"
+    given-names: "Shruti Krishna"
+    affiliation: "Thapar School of Liberal Arts & Sciences, Thapar Institute of Engineering & Technology, Patiala, India"
+version: "2.1"
+date-released: "2026-12-30"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/drvinaykumar/ramayana-lexical-statistics"
 keywords:
   - Valmiki Ramayana
+  - Sanskrit
   - computational philology
   - stylometry
   - lexical statistics
-  - Sanskrit
+  - Burrows's Delta
   - Zipf's law
+  - Heaps' law
   - digital humanities
 preferred-citation:
-  type: article
-  title: "Text Analysis of the Valmiki Ramayana with Computational Linguistic Techniques"
+  type: conference-paper
+  title: "What Word Frequencies Reveal: Analysis of the Vālmīki Rāmāyaṇa with Computational Linguistic Techniques"
   authors:
     - family-names: "Kumar"
       given-names: "Vinay"
-  year: 2026
-  journal: "[journal name, volume, pages — update on publication]"
+    - family-names: "Upadhyay"
+      given-names: "Rahul"
+    - family-names: "Bhat"
+      given-names: "Shruti Krishna"
+  conference:
+    name: "International Sanskrit Computational Linguistics Symposium (ISCLS)"
+  notes: "Proceedings details to be added on publication."

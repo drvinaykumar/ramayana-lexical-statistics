@@ -1,3 +1,5 @@
+# Minimum versions. The committed outputs were checked with Python 3.13,
+# pandas 3.0.5, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2, openpyxl 3.1.5.
 pandas>=1.5
 numpy>=1.23
 scipy>=1.9

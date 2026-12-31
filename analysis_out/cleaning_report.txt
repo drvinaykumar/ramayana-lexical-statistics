@@ -1,0 +1,12 @@
+Reconstruction of the word-by-kanda matrix (paper, Section 2)
+source: data/Ramayan_copy.xlsx, sheet 'With repetition' (seven per-kanda blocks)
+read: 217,781 tokens in 96,427 rows
+
+removed
+  verse-locator strings (e.g. 1076018c): 3,943 tokens  [Bala 3,943]
+  punctuation tokens: 34  [& 10, ; 24]
+  e-text header tokens: 14  [ASCII 2, Encoding 2, Jul 1, Jun 1, Last 2, Mon 1, Ramayana 2, Uttarakanda 1, Wed 1, Yuddhakanda 1]
+  empty cells: 1 token(s)
+
+forms listed more than once within one kanda's list (counts summed): 47
+result: 213,789 tokens, 61,664 distinct word forms
